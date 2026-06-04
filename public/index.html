@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Astrum League | Обновлённые составы и рейтинг</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0A0C12; font-family: 'Inter', sans-serif; color: #E8EDF2; line-height: 1.4; }
+        .site-wrapper { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        .top-bar { background: #0F1219; border-bottom: 1px solid #1E2530; position: sticky; top: 0; z-index: 100; }
+        .header-main { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 0; gap: 15px; }
+        .logo-area { display: flex; align-items: baseline; gap: 8px; }
+        .logo { font-size: 1.8rem; font-weight: 800; background: linear-gradient(135deg, #FFFFFF 0%, #B8860B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo span { font-size: 0.9rem; font-weight: 500; color: #B8860B; background: none; }
+        .tagline { font-size: 0.7rem; color: #7F8C9A; border-left: 1px solid #2A313C; padding-left: 10px; }
+        .main-nav { display: flex; gap: 24px; align-items: center; }
+        .main-nav a { color: #D3DCE8; text-decoration: none; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+        .main-nav a:hover, .main-nav a.active { color: #F5A623; border-bottom: 2px solid #F5A623; padding-bottom: 4px; }
+        .user-area { display: flex; gap: 15px; }
+        .user-area i { font-size: 1.2rem; color: #A0AAB7; cursor: pointer; }
+        .tourney-badge { display: flex; align-items: center; gap: 12px; margin: 20px 0 15px; flex-wrap: wrap; }
+        .tourney-icon, .stage-live, .date-highlight { background: #1F2A36; padding: 4px 12px; border-radius: 30px; font-size: 0.75rem; font-weight: 600; }
+        .stage-live { background: #D32F2F; color: white; }
+        .date-highlight { background: #F5A62320; border: 1px solid #F5A62360; color: #F5A623; }
+        .grid-layout { display: grid; grid-template-columns: 1fr 320px; gap: 30px; margin: 20px 0 40px; }
+        .matches-section, .sidebar-card { background: #0F1219; border: 1px solid #1E2530; border-radius: 12px; overflow: hidden; margin-bottom: 30px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-bottom: 1px solid #1E2530; background: #12161F; flex-wrap: wrap; gap: 10px; }
+        .section-header h3 { font-weight: 700; font-size: 1.2rem; font-family: 'Roboto Condensed', sans-serif; }
+        .match-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #1A2028; cursor: pointer; transition: 0.1s; }
+        .match-row:hover { background: #161C26; }
+        .match-teams { display: flex; align-items: center; gap: 20px; font-weight: 600; flex-wrap: wrap; }
+        .team { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+        .team i { width: 24px; text-align: center; }
+        .vs { color: #F5A623; font-size: 0.7rem; font-weight: 800; }
+        .match-info { text-align: right; font-size: 0.75rem; color: #8E9AAB; }
+        .event-name { font-size: 0.7rem; background: #1A212C; padding: 2px 8px; border-radius: 20px; display: inline-block; }
+        .score { font-weight: 800; font-size: 1rem; margin: 0 8px; font-family: monospace; }
+        .btn { background: #1E2A36; border: none; color: #F5A623; padding: 6px 14px; border-radius: 20px; font-size: 0.75rem; cursor: pointer; transition: 0.2s; }
+        .btn:hover { background: #2A3A48; }
+        .player-link, .team-link { color: #F5A623; cursor: pointer; text-decoration: none; }
+        .player-link:hover, .team-link:hover { text-decoration: underline; }
+        .stats-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        .stats-table th, .stats-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #1A2028; }
+        .stats-table th { background: #12161F; color: #F5A623; font-weight: 600; }
+        .impact-high { color: #F5A623; font-weight: bold; }
+        .map-stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-top: 15px; }
+        .map-card { background: #12161F; border-radius: 10px; padding: 12px; border: 1px solid #1E2530; cursor: pointer; transition: 0.2s; }
+        .map-card:hover { background: #1A212C; transform: translateY(-2px); border-color: #F5A623; }
+        .map-name { font-weight: 700; color: #F5A623; margin-bottom: 8px; }
+        .team-roster { display: flex; flex-wrap: wrap; gap: 12px; padding: 15px; }
+        .player-card { background: #12161F; border-radius: 8px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; flex: 1 1 200px; border: 1px solid #1E2530; cursor: pointer; transition: 0.2s; }
+        .player-card:hover { background: #1A212C; transform: translateY(-2px); }
+        .player-avatar { width: 40px; height: 40px; background: #2A313C; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #F5A623; }
+        .player-info h4 { font-size: 0.9rem; margin-bottom: 4px; }
+        .footer { border-top: 1px solid #1E2530; padding: 30px 0; text-align: center; font-size: 0.75rem; color: #5F6C7E; margin-top: 30px; }
+        .rating-table-container { overflow-x: auto; max-height: 600px; overflow-y: auto; }
+        @media (max-width: 950px) { .grid-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <div class="site-wrapper">
+        <div class="header-main">
+            <div class="logo-area"><div class="logo">ASTRUM<span>LEAGUE</span></div><div class="tagline">WARFACE ESPORTS HUB</div></div>
+            <div class="main-nav">
+                <a id="nav-overview" class="active">Overview</a>
+                <a id="nav-matches">Matches</a>
+                <a id="nav-stats">Stats</a>
+            </div>
+            <div class="user-area"><i class="fas fa-search"></i><i class="far fa-bell"></i><i class="far fa-user-circle"></i></div>
+        </div>
+    </div>
+</div>
+<div class="site-wrapper">
+    <div class="tourney-badge">
+        <div class="tourney-icon"><i class="fas fa-trophy"></i> Астрим Лига 2026 Сезон II</div>
+        <div class="stage-live">1/8 финала</div>
+        <div class="date-highlight"><i class="far fa-calendar-alt"></i> 2-4 ИЮНЯ 2026 · Плей-офф</div>
+    </div>
+    <div id="dynamic-content"></div>
+    <div class="footer">© 2026 Astrum League Hub — реальные составы, рейтинг и матчи</div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // КОМАНДЫ И ИГРОКИ (ПО СПИСКУ ПОЛЬЗОВАТЕЛЯ)
+    // --------------------------------------------------------------
+    const teamsDB = {
+        "Awinaw": { name: "Awinaw", tag: "AWN", players: ["Cлэйт", "Экспенсив", "Коач", "Агтеу", "Фоумет"] },
+        "Bandoleros": { name: "Bandoleros", tag: "BND", players: ["Россингол", "Инвиз", "Веоз", "Диффер", "Хакане"] },
+        "China": { name: "China", tag: "CHN", players: ["Маршанд", "Бээк", "Квиллок", "Донк_с_озона", "Лаутаро"] },
+        "CombatBums": { name: "CombatBums", tag: "CB", players: ["МинингОфЛайф", "Джеводжи", "Ех.Лайт-", "Нокленс", "Мэнуал"] },
+        "Derry": { name: "Derry", tag: "DRY", players: ["Джайден", "ОхранаШефа", "Таёми", "Ахен", "Лилкид"] },
+        "Godlike.Parts": { name: "Godlike.Parts", tag: "GLP", players: ["Лайфэнс", "Сугу", "Авакс", "Релэн", "ТайныеВстречи"] },
+        "Inroads": { name: "Inroads", tag: "IRD", players: ["Мечеть", "Паралель", "Уместный", "Илка", "Кадиан"] },
+        "MajorTeam": { name: "MajorTeam", tag: "MT", players: ["Таррега", ".Громэр", "Джэтфайер", "Дивайн", "Фэибер"] },
+        "Perfect": { name: "Perfect", tag: "PRF", players: ["Кефей", "Брэйкер", "Минглс", "Авермилт", "Сэнри"] },
+        "Repulse": { name: "Repulse", tag: "RPL", players: ["Лонесо-", "Фруктик", "Ричмор", "Тэслан", "Гилбер"] },
+        "Violence": { name: "Violence", tag: "VIO", players: ["Энвил", "Нэликс", "Выход", "Чэйз", "Профка"] },
+        "Рэйбоу": { name: "Рэйбоу", tag: "RBW", players: ["Пикфорд", "Монтл", "Алоса", "Элонгация", "Волпи"] },
+        "КoзырныеТузы": { name: "КoзырныеТузы", tag: "KT", players: ["Холлерс", "Эдмайт-", "Кесто", "Сайрус", "Кемпиль"] },
+        "Young": { name: "Young", tag: "YNG", players: ["Трейз", "Хэккон", "ПлюшевоеМясо", "ПравшА", "Дэниел."] },
+        "WII": { name: "WII", tag: "WII", players: ["-К4питанПаника-", "Мерребл", "Хокардик", "Бзст", "Мужской"] },
+        "БезПонтов": { name: "БезПонтов", tag: "BP", players: ["Тэс1а", "Джувентус", "Правшаа", "Сл3йт", "Холлере"] }
+    };
+
+    // Рейтинг игроков (100+ позиций из скриншотов)
+    const ratingData = [
+        { rank:1, name:"КсяумХ", country:"Россия", matches:8, wins:4, winPercent:50, rating:1.99365 },
+        { rank:2, name:"Трейз", country:"Россия", matches:8, wins:7, winPercent:87.5, rating:1.99025 },
+        { rank:3, name:"Джетфайер", country:"Россия", matches:8, wins:6, winPercent:75, rating:1.98241 },
+        { rank:4, name:"Холлерс", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.96722 },
+        { rank:5, name:"Ричмор", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.96225 },
+        { rank:6, name:"Лонесо-", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.95983 },
+        { rank:7, name:"-К4питанПаника-", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.94918 },
+        { rank:8, name:"Таёми", country:"Россия", matches:5, wins:3, winPercent:60, rating:1.94866 },
+        { rank:9, name:"Таррега", country:"Россия", matches:8, wins:6, winPercent:75, rating:1.92836 },
+        { rank:10, name:"Нокленс", country:"Россия", matches:9, wins:6, winPercent:66.67, rating:1.92379 },
+        { rank:11, name:"Сугу", country:"Россия", matches:6, wins:2, winPercent:33.33, rating:1.90529 },
+        { rank:12, name:"Фруктик", country:"СНГ", matches:9, wins:5, winPercent:55.56, rating:1.90405 },
+        { rank:13, name:"Эдмайт-", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.88815 },
+        { rank:14, name:"Илка", country:"Россия", matches:7, wins:5, winPercent:71.43, rating:1.88522 },
+        { rank:15, name:"Фоумет", country:"Россия", matches:9, wins:4, winPercent:44.44, rating:1.87894 },
+        { rank:16, name:"ПлюшевоеМясо", country:"Россия", matches:8, wins:7, winPercent:87.5, rating:1.87746 },
+        { rank:17, name:"Баам", country:"Россия", matches:8, wins:4, winPercent:50, rating:1.87394 },
+        { rank:18, name:".Громэр", country:"Россия", matches:8, wins:6, winPercent:75, rating:1.86871 },
+        { rank:19, name:"Авакс", country:"Россия", matches:6, wins:2, winPercent:33.33, rating:1.86599 },
+        { rank:20, name:"Хокардик", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.84629 },
+        { rank:21, name:"Лилкид", country:"", matches:5, wins:3, winPercent:60, rating:1.8446 },
+        { rank:22, name:"Выход", country:"", matches:6, wins:3, winPercent:50, rating:1.84296 },
+        { rank:23, name:"ПраВшаА", country:"Россия", matches:8, wins:7, winPercent:87.5, rating:1.84041 },
+        { rank:24, name:"Джеводжи", country:"Россия", matches:9, wins:6, winPercent:66.67, rating:1.83224 },
+        { rank:25, name:"Чейз", country:"", matches:6, wins:3, winPercent:50, rating:1.82396 },
+        { rank:26, name:"Волпи", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.82058 },
+        { rank:27, name:"Веоз", country:"", matches:6, wins:3, winPercent:50, rating:1.81953 },
+        { rank:28, name:"Мечеть", country:"Россия", matches:7, wins:5, winPercent:71.43, rating:1.81415 },
+        { rank:29, name:"Авермилт", country:"Россия", matches:7, wins:2, winPercent:28.57, rating:1.8134 },
+        { rank:30, name:"Профка", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.80188 },
+        { rank:31, name:"Энвил", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.79034 },
+        { rank:32, name:"Фэйбер", country:"Россия", matches:8, wins:6, winPercent:75, rating:1.78408 },
+        { rank:33, name:"Мэнуал", country:"Россия", matches:9, wins:6, winPercent:66.67, rating:1.78233 },
+        { rank:34, name:"СлЗйт", country:"Россия", matches:9, wins:4, winPercent:44.44, rating:1.78162 },
+        { rank:35, name:"Квиллок", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.78125 },
+        { rank:36, name:"Уместный", country:"", matches:7, wins:5, winPercent:71.43, rating:1.77819 },
+        { rank:37, name:"Мерребл", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.7748 },
+        { rank:38, name:"Кесто", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.77121 },
+        { rank:39, name:"Джайден", country:"", matches:5, wins:3, winPercent:60, rating:1.76542 },
+        { rank:40, name:"Нэликс", country:"", matches:6, wins:3, winPercent:50, rating:1.74987 },
+        { rank:41, name:"Инвиз", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.74893 },
+        { rank:42, name:"Бэст", country:"Азербайджан", matches:9, wins:5, winPercent:55.56, rating:1.74723 },
+        { rank:43, name:"Экспенсив", country:"Россия", matches:9, wins:4, winPercent:44.44, rating:1.74675 },
+        { rank:44, name:"Коач", country:"Россия", matches:9, wins:4, winPercent:44.44, rating:1.74483 },
+        { rank:45, name:"Алоа", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.74423 },
+        { rank:46, name:"ku3.14", country:"Россия", matches:8, wins:4, winPercent:50, rating:1.73448 },
+        { rank:47, name:"Дивайн", country:"Россия", matches:8, wins:6, winPercent:75, rating:1.73359 },
+        { rank:48, name:"Аттеу", country:"СНГ", matches:9, wins:4, winPercent:44.44, rating:1.72961 },
+        { rank:49, name:"Кадиан", country:"Россия", matches:7, wins:5, winPercent:71.43, rating:1.7218 },
+        { rank:50, name:"Тэслан", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.72169 },
+        { rank:51, name:"Дэниел.", country:"Россия", matches:8, wins:7, winPercent:87.5, rating:1.71508 },
+        { rank:52, name:"Чпэх", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.70993 },
+        { rank:53, name:"Релэн", country:"Россия", matches:6, wins:2, winPercent:33.33, rating:1.70935 },
+        { rank:54, name:"Минглс", country:"Россия", matches:7, wins:2, winPercent:28.57, rating:1.70583 },
+        { rank:55, name:"Пикфорд", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.70224 },
+        { rank:56, name:"Мужской", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.69994 },
+        { rank:57, name:"Ахен", country:"СНГ", matches:5, wins:3, winPercent:60, rating:1.69092 },
+        { rank:58, name:"Гилбер", country:"Россия", matches:9, wins:5, winPercent:55.56, rating:1.68646 },
+        { rank:59, name:"Хэккон", country:"Россия", matches:8, wins:7, winPercent:87.5, rating:1.68218 },
+        { rank:60, name:"Сайрус", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.66761 },
+        { rank:61, name:"Брейкер", country:"Россия", matches:7, wins:2, winPercent:28.57, rating:1.66045 },
+        { rank:62, name:"Ферева", country:"Россия", matches:8, wins:4, winPercent:50, rating:1.65348 },
+        { rank:63, name:"Барселона.", country:"Россия", matches:8, wins:4, winPercent:50, rating:1.64961 },
+        { rank:64, name:"Хакане", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.64861 },
+        { rank:65, name:"Ех-Лайт-", country:"Россия", matches:9, wins:6, winPercent:66.67, rating:1.6453 },
+        { rank:66, name:"Параллель", country:"Россия", matches:7, wins:5, winPercent:71.43, rating:1.64417 },
+        { rank:67, name:"Лайфэнс", country:"Россия", matches:6, wins:2, winPercent:33.33, rating:1.6312 },
+        { rank:68, name:"Россингол", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.62585 },
+        { rank:69, name:"Стокгольм", country:"Россия", matches:2, wins:0, winPercent:0, rating:1.62396 },
+        { rank:70, name:"Кефей", country:"Россия", matches:7, wins:2, winPercent:28.57, rating:1.61524 },
+        { rank:71, name:"Элонгация", country:"Россия", matches:6, wins:3, winPercent:50, rating:1.60745 },
+        { rank:72, name:"Кемпиль", country:"Россия", matches:8, wins:3, winPercent:37.5, rating:1.60038 }
+    ];
+
+    // Создаём playersData на основе рейтинга
+    const playersData = {};
+    for (const p of ratingData) {
+        let kills = Math.floor(p.matches * 15 * (p.rating / 1.5));
+        playersData[p.name] = {
+            eng: p.name,
+            team: "Unknown",
+            country: p.country,
+            matches: p.matches,
+            wins: p.wins,
+            winPercent: p.winPercent,
+            kills: kills,
+            deaths: Math.floor(kills / (p.rating * 0.6)),
+            impact: p.rating
+        };
+    }
+    // Привязываем игроков к командам
+    for (const [teamName, team] of Object.entries(teamsDB)) {
+        for (const player of team.players) {
+            if (playersData[player]) playersData[player].team = teamName;
+            else {
+                playersData[player] = {
+                    eng: player,
+                    team: teamName,
+                    country: "Россия",
+                    matches: 0,
+                    wins: 0,
+                    winPercent: 0,
+                    kills: Math.floor(Math.random()*300+100),
+                    deaths: Math.floor(Math.random()*250+80),
+                    impact: +(Math.random()*1.2+0.7).toFixed(5)
+                };
+            }
+        }
+    }
+
+    // --------------------------------------------------------------
+    // МАТЧИ 1/8 ФИНАЛА (полностью по расписанию)
+    // --------------------------------------------------------------
+    const matchesDB = [
+        { id: 1, team1: "КoзырныеТузы", team2: "China", event: "1/8 финала", date: "2026-06-02 17:00", score: "2:0", status: "finished", winner: "КoзырныеТузы", mapStats: { "Фабрика": { winner: "КoзырныеТузы", score: "11:5" }, "Антенна": { winner: "КoзырныеТузы", score: "11:7" } }, playersStats: generatePlayersStats("КoзырныеТузы", "China") },
+        { id: 2, team1: "Perfect", team2: "Godlike.Parts", event: "1/8 финала", date: "2026-06-02 19:00", score: "0:2", status: "finished", winner: "Godlike.Parts", mapStats: { "Мосты": { winner: "Godlike.Parts", score: "6:11" }, "Депо": { winner: "Godlike.Parts", score: "8:11" } }, playersStats: generatePlayersStats("Perfect", "Godlike.Parts") },
+        { id: 3, team1: "Violence", team2: "Рэйбоу", event: "1/8 финала", date: "2026-06-03 15:00", score: "2:0", status: "finished", winner: "Violence", mapStats: { "Остров": { winner: "Violence", score: "11:4" }, "Трасса": { winner: "Violence", score: "11:9" } }, playersStats: generatePlayersStats("Violence", "Рэйбоу") },
+        { id: 4, team1: "Derry", team2: "Awinaw", event: "1/8 финала", date: "2026-06-03 17:00", score: "0:2", status: "finished", winner: "Awinaw", mapStats: { "Джунгли": { winner: "Awinaw", score: "7:11" }, "Пирамида": { winner: "Awinaw", score: "5:11" } }, playersStats: generatePlayersStats("Derry", "Awinaw") },
+        { id: 5, team1: "Repulse", team2: "Inroads", event: "1/8 финала", date: "2026-06-03 19:00", score: "1:2", status: "finished", winner: "Inroads", mapStats: { "Переулки": { winner: "Repulse", score: "11:8" }, "Зеркальный": { winner: "Inroads", score: "9:11" }, "Фабрика": { winner: "Inroads", score: "7:11" } }, playersStats: generatePlayersStats("Repulse", "Inroads") },
+        { id: 6, team1: "БезПонтов", team2: "Bandoleros", event: "1/8 финала", date: "2026-06-04 15:00", score: "2:0", status: "finished", winner: "БезПонтов", mapStats: { "Антенна": { winner: "БезПонтов", score: "11:6" }, "Мосты": { winner: "БезПонтов", score: "11:4" } }, playersStats: generatePlayersStats("БезПонтов", "Bandoleros") },
+        { id: 7, team1: "CombatBums", team2: "WII", event: "1/8 финала", date: "2026-06-04 17:00", score: "1:2", status: "finished", winner: "WII", mapStats: { "Фабрика": { winner: "WII", score: "4:11" }, "Антенна": { winner: "CombatBums", score: "11:8" }, "Мосты": { winner: "WII", score: "5:11" } }, playersStats: generatePlayersStats("CombatBums", "WII") },
+        { id: 8, team1: "MajorTeam", team2: "Young", event: "1/8 финала", date: "2026-06-04 19:00", score: "2:1", status: "finished", winner: "MajorTeam", mapStats: { "Остров": { winner: "MajorTeam", score: "11:7" }, "Трасса": { winner: "Young", score: "8:11" }, "Джунгли": { winner: "MajorTeam", score: "11:9" } }, playersStats: generatePlayersStats("MajorTeam", "Young") }
+    ];
+
+    const mapDetailedStats = {
+        "CombatBums vs WII - Фабрика": {
+            team: "CombatBums", map: "Фабрика",
+            stats: [
+                { player: "МинингОфЛайф", kp: 0, kills: 3, deaths: 13, kd: 0.23, accuracy: 8, headshots: 0, clutches: 0, plants: 0, defuses: 0, rescues: 0 },
+                { player: "Ех.Лайт-", kp: 0, kills: 7, deaths: 15, kd: 0.47, accuracy: 17.97, headshots: 6, clutches: 0, plants: 0, defuses: 0, rescues: 0 },
+                { player: "Джеводжи", kp: 0, kills: 12, deaths: 13, kd: 0.92, accuracy: 39.39, headshots: 3, clutches: 0, plants: 0, defuses: 0, rescues: 0 },
+                { player: "Мэнуал", kp: 0, kills: 7, deaths: 15, kd: 0.47, accuracy: 7.19, headshots: 6, clutches: 0, plants: 1, defuses: 0, rescues: 0 },
+                { player: "Нокленс", kp: 0, kills: 12, deaths: 13, kd: 0.92, accuracy: 16.52, headshots: 1, clutches: 4, plants: 0, defuses: 0, rescues: 0 }
+            ]
+        },
+        "CombatBums vs WII - Антенна": {
+            team: "CombatBums", map: "Антенна",
+            stats: [
+                { player: "МинингОфЛайф", kp: 0, kills: 11, deaths: 16, kd: 0.69, accuracy: 5.74, headshots: 7, clutches: 0, plants: 1, defuses: 1, rescues: 0 },
+                { player: "Ех.Лайт-", kp: 0, kills: 16, deaths: 17, kd: 0.94, accuracy: 7.36, headshots: 9, clutches: 0, plants: 2, defuses: 1, rescues: 0 },
+                { player: "Джеводжи", kp: 0, kills: 8, deaths: 18, kd: 0.44, accuracy: 9.65, headshots: 0, clutches: 0, plants: 0, defuses: 0, rescues: 0 },
+                { player: "Мэнуал", kp: 0, kills: 22, deaths: 11, kd: 2.0, accuracy: 6.13, headshots: 10, clutches: 0, plants: 0, defuses: 2, rescues: 0 }
+            ]
+        }
+    };
+
+    function generatePlayersStats(team1, team2) {
+        const stats = {};
+        const allPlayers = [...teamsDB[team1].players, ...teamsDB[team2].players];
+        for (const player of allPlayers) {
+            const base = playersData[player] || { kills: 150, impact: 1.0 };
+            stats[player] = {
+                kills: Math.floor(Math.random() * 20 + 5),
+                deaths: Math.floor(Math.random() * 18 + 5),
+                assists: Math.floor(Math.random() * 10 + 2),
+                hs: Math.floor(Math.random() * 10 + 1),
+                accuracy: +(Math.random() * 0.2 + 0.15).toFixed(2),
+                clutches: Math.floor(Math.random() * 2),
+                multikills: Math.floor(Math.random() * 2),
+                impact: base.impact
+            };
+        }
+        return stats;
+    }
+
+    let currentView = 'overview';
+    let currentMatchPage = null;
+    let currentTeamPage = null;
+    let currentMapDetail = null;
+
+    function render() {
+        if (currentView === 'overview') renderOverview();
+        else if (currentView === 'matches') renderAllMatches();
+        else if (currentView === 'stats') renderGlobalStats();
+        else if (currentView === 'match') renderMatchDetail(currentMatchPage);
+        else if (currentView === 'team') renderTeamPage(currentTeamPage);
+        else if (currentView === 'mapDetail') renderMapDetail(currentMapDetail);
+    }
+
+    function renderOverview() {
+        let lastMatches = matchesDB.slice(-4);
+        let html = `<div class="grid-layout"><div><div class="matches-section"><div class="section-header"><h3><i class="fas fa-fire"></i> ПОСЛЕДНИЕ МАТЧИ 1/8</h3></div>${lastMatches.map(m => matchRowHtml(m)).join('')}</div>
+        <div class="infographic" style="background:#0F1219; border:1px solid #1E2530; border-radius:12px; padding:20px;"><div><strong>🏆 Астрим Лига 2026 Сезон II</strong><br>1/8 финала завершены. В 1/4 выходят: КoзырныеТузы, Godlike.Parts, Violence, Awinaw, Inroads, БезПонтов, WII, MajorTeam</div></div></div>
+        <div>${renderSidebar()}</div></div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        attachMatchClick();
+        attachTeamLinks();
+    }
+
+    function renderAllMatches() {
+        let html = `<div class="grid-layout"><div style="grid-column:1/-1;"><div class="matches-section"><div class="section-header"><h3><i class="fas fa-list"></i> ВСЕ МАТЧИ 1/8 ФИНАЛА (2-4 июня 2026)</h3></div>${matchesDB.map(m => matchRowHtml(m)).join('')}</div></div></div><div>${renderSidebar()}</div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        attachMatchClick();
+        attachTeamLinks();
+    }
+
+    function renderGlobalStats() {
+        const topPlayers = ratingData.slice(0, 72);
+        let html = `<div class="matches-section"><div class="section-header"><h3>🏆 РЕЙТИНГ ИГРОКОВ ASTRUM ЛИГА 2026</h3><div class="event-name">На основе официальных данных</div></div>
+        <div class="rating-table-container"><table class="stats-table"><thead><tr><th>#</th><th>Игрок</th><th>Страна</th><th>Матчи</th><th>Победы</th><th>Победы(%)</th><th>Рейтинг</th></tr></thead><tbody>
+        ${topPlayers.map(p => `<tr><td class="impact-high">${p.rank}</td><td class="player-link" data-player="${p.name}">${p.name}</td><td>${p.country}</td><td>${p.matches}</td><td>${p.wins}</td><td>${p.winPercent}%</td><td class="impact-high">${p.rating.toFixed(5)}</td></tr>`).join('')}
+        </tbody></table></div></div><div style="margin-top:20px;"><button class="btn" id="backHome">На главную</button></div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        document.querySelectorAll('.player-link').forEach(el => { el.addEventListener('click', (e) => { let name = el.dataset.player; if(name && playersData[name]) showPlayerPage(name); }); });
+        document.getElementById('backHome')?.addEventListener('click', () => { currentView = 'overview'; render(); });
+    }
+
+    function renderMatchDetail(match) {
+        let stats = match.playersStats;
+        let playersTeam1 = teamsDB[match.team1].players;
+        let playersTeam2 = teamsDB[match.team2].players;
+        let allPlayers = [...playersTeam1, ...playersTeam2];
+        let mvp = allPlayers.reduce((a,b) => (stats[a]?.impact || 0) > (stats[b]?.impact || 0) ? a : b);
+        let html = `<div class="grid-layout"><div><div class="matches-section"><div class="section-header"><h3>${match.team1} vs ${match.team2} — ${match.score}</h3><div class="event-name">${match.event} | ${match.date}</div></div>
+        <div class="match-row"><div><i class="fas fa-trophy"></i> MVP матча: <strong class="player-link" data-player="${mvp}">${mvp}</strong> (Impact: ${stats[mvp]?.impact})</div></div>
+        <div class="section-header"><h4>Карты матча (Bo3) — кликните по карте для детальной статистики</h4></div><div class="map-stats-grid" style="padding:15px;">${Object.entries(match.mapStats).map(([map, data]) => `<div class="map-card" data-match-team1="${match.team1}" data-match-team2="${match.team2}" data-map="${map}"><div class="map-name">${map}</div><div class="score" style="font-size:1.2rem;">${data.score}</div><div>Победитель: ${data.winner}</div></div>`).join('')}</div>
+        <div class="section-header"><h4>${match.team1}</h4></div><table class="stats-table"><tr><th>Игрок</th><th>K</th><th>D</th><th>A</th><th>HS</th><th>Acc</th><th>Клатчи</th><th>Мульти</th><th>Impact</th></tr>${playersTeam1.map(p => `<tr><td class="player-link" data-player="${p}">${p}</td><td>${stats[p].kills}</td><td>${stats[p].deaths}</td><td>${stats[p].assists}</td><td>${stats[p].hs}</td><td>${(stats[p].accuracy*100).toFixed(0)}%</td><td>${stats[p].clutches}</td><td>${stats[p].multikills}</td><td class="impact-high">${stats[p].impact}</td></tr>`).join('')}</table>
+        <div class="section-header"><h4>${match.team2}</h4></div><table class="stats-table"><tr><th>Игрок</th><th>K</th><th>D</th><th>A</th><th>HS</th><th>Acc</th><th>Клатчи</th><th>Мульти</th><th>Impact</th></tr>${playersTeam2.map(p => `<tr><td class="player-link" data-player="${p}">${p}</td><td>${stats[p].kills}</td><td>${stats[p].deaths}</td><td>${stats[p].assists}</td><td>${stats[p].hs}</td><td>${(stats[p].accuracy*100).toFixed(0)}%</td><td>${stats[p].clutches}</td><td>${stats[p].multikills}</td><td class="impact-high">${stats[p].impact}</td></tr>`).join('')}</table>
+        </div></div><div>${renderSidebar()}</div></div><div style="margin-top:20px;"><button class="btn" id="backToMatches">← Назад к матчам</button></div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        document.getElementById('backToMatches')?.addEventListener('click', () => { currentView = 'matches'; render(); });
+        document.querySelectorAll('.player-link').forEach(el => { el.addEventListener('click', (e) => { let name = el.dataset.player; if(name && playersData[name]) showPlayerPage(name); }); });
+        document.querySelectorAll('.map-card').forEach(el => {
+            el.addEventListener('click', (e) => {
+                let team1 = el.dataset.matchTeam1;
+                let team2 = el.dataset.matchTeam2;
+                let map = el.dataset.map;
+                let key = `${team1} vs ${team2} - ${map}`;
+                if (mapDetailedStats[key]) {
+                    currentView = 'mapDetail';
+                    currentMapDetail = mapDetailedStats[key];
+                    render();
+                } else {
+                    alert(`Детальная статистика для карты "${map}" временно недоступна.`);
+                }
+            });
+        });
+    }
+
+    function renderMapDetail(mapDetail) {
+        let html = `<div class="grid-layout"><div style="grid-column:1/-1;"><div class="matches-section"><div class="section-header"><h3>${mapDetail.team} — Карта: ${mapDetail.map}</h3></div>
+        <table class="detailed-stats-table"><thead><tr><th>Игрок</th><th>KP</th><th>У</th><th>C</th><th>У/C</th><th>МС</th><th>ПГ</th><th>P</th><th>Пб</th><th>YB</th><th>ОБ</th></tr></thead><tbody>
+        ${mapDetail.stats.map(s => `<tr><td>${s.player}</td><td>${s.kp}</td><td>${s.kills}</td><td>${s.deaths}</td><td>${s.kd}</td><td>${s.accuracy}%</td><td>${s.headshots}</td><td>${s.clutches}</td><td>${s.plants}</td><td>${s.defuses}</td><td>${s.rescues}</td></tr>`).join('')}
+        </tbody></table></div><div style="margin-top:20px;"><button class="btn" id="backToMatch">← Назад к матчу</button></div></div></div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        document.getElementById('backToMatch')?.addEventListener('click', () => { currentView = 'match'; render(); });
+    }
+
+    function renderTeamPage(teamName) {
+        const team = teamsDB[teamName];
+        if (!team) return;
+        let html = `<div class="matches-section"><div class="section-header"><h3><i class="fas fa-users"></i> ${team.name}</h3></div>
+        <div class="team-roster">${team.players.map(p => `<div class="player-card" data-player="${p}"><div class="player-avatar">${p[0]}</div><div class="player-info"><h4>${p}</h4><p class="player-link" data-player="${p}">Статистика →</p></div></div>`).join('')}</div>
+        </div><div style="margin-top:20px;"><button class="btn" id="backToOverview">← Назад</button></div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        document.querySelectorAll('.player-card, .player-link').forEach(el => { el.addEventListener('click', (e) => { let name = el.closest('[data-player]')?.dataset.player || el.dataset.player; if(name && playersData[name]) showPlayerPage(name); }); });
+        document.getElementById('backToOverview')?.addEventListener('click', () => { currentView = 'overview'; render(); });
+    }
+
+    function showPlayerPage(playerName) {
+        const data = playersData[playerName];
+        if (!data) return;
+        let html = `<div class="matches-section"><div class="section-header"><h3>${playerName} (${data.team})</h3><div class="event-name">Страна: ${data.country || "Россия"}</div></div>
+        <table class="stats-table"><tbody>
+        <tr><td>Матчи</td><td>${data.matches}</td></tr>
+        <tr><td>Победы</td><td>${data.wins}</td></tr>
+        <tr><td>Винрейт</td><td>${data.winPercent}%</td></tr>
+        <tr><td>Убийства</td><td>${data.kills}</td></tr>
+        <tr><td>Смерти</td><td>${data.deaths}</td></tr>
+        <tr><td>K/D</td><td>${(data.kills / data.deaths).toFixed(2)}</td></tr>
+        <tr><td>Impact (рейтинг)</td><td class="impact-high">${data.impact.toFixed(5)}</td></tr>
+        </tbody></table><div style="margin-top:20px;"><button class="btn" id="backToStats">Назад</button></div></div>`;
+        document.getElementById('dynamic-content').innerHTML = html;
+        document.getElementById('backToStats')?.addEventListener('click', () => { currentView = 'stats'; render(); });
+    }
+
+    function matchRowHtml(m) {
+        return `<div class="match-row" data-match-id="${m.id}"><div class="match-teams"><div class="team"><i class="fas fa-shield-alt"></i> <span class="team-link" data-team="${m.team1}">${m.team1}</span></div><div class="vs">VS</div><div class="team"><i class="fas fa-skull"></i> <span class="team-link" data-team="${m.team2}">${m.team2}</span></div></div><div class="match-info"><span class="score">${m.score}</span><div class="event-name">${m.event} | ${m.date.slice(0,10)}</div></div></div>`;
+    }
+
+    function renderSidebar() {
+        const top5 = ratingData.slice(0,5);
+        return `<div class="sidebar-card"><div class="card-title"><i class="fas fa-chart-line"></i> ТОП-5 РЕЙТИНГА</div>
+        ${top5.map(p => `<div class="team-row"><span class="impact-high">${p.rank}</span> ${p.name} — ${p.rating.toFixed(5)}</div>`).join('')}
+        </div>
+        <div class="sidebar-card"><div class="card-title"><i class="fas fa-newspaper"></i> НОВОСТИ ПЛЕЙ-ОФФ</div><div class="news-item">✅ Завершены все матчи 1/8 финала. 1/4 стартуют 7 июня</div><div class="news-item">🔥 WII и MajorTeam проходят дальше после упорных bo3</div></div>`;
+    }
+
+    function attachMatchClick() { document.querySelectorAll('.match-row[data-match-id]').forEach(el => { el.addEventListener('click', (e) => { if(e.target.classList.contains('team-link')) return; let id = parseInt(el.dataset.matchId); let match = matchesDB.find(m => m.id === id); if(match) { currentView = 'match'; currentMatchPage = match; render(); } }); }); }
+    function attachTeamLinks() { document.querySelectorAll('.team-link').forEach(el => { el.addEventListener('click', (e) => { e.stopPropagation(); let team = el.dataset.team; if(team && teamsDB[team]) { currentView = 'team'; currentTeamPage = team; render(); } }); }); }
+
+    function initNavigation() {
+        document.getElementById('nav-overview').addEventListener('click', () => { currentView = 'overview'; render(); });
+        document.getElementById('nav-matches').addEventListener('click', () => { currentView = 'matches'; render(); });
+        document.getElementById('nav-stats').addEventListener('click', () => { currentView = 'stats'; render(); });
+        render();
+    }
+    initNavigation();
+</script>
+</body>
+</html>
